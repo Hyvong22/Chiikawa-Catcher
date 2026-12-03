@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://fap1mv3u2cdt"]
+
+[ext_resource type="Script" uid="uid://hq4cdiwjfn6r" path="res://Scripts/onigiri.gd" id="1_u87mb"]
+[ext_resource type="Texture2D" uid="uid://7y8xe633th21" path="res://icon.svg" id="1_xhr22"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5aid2"]
+radius = 48.332184
+
+[node name="Onigiri" type="Area2D" unique_id=858072811]
+z_index = -1
+script = ExtResource("1_u87mb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1220472913]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_xhr22")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=838480304]
+shape = SubResource("CircleShape2D_5aid2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
