@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://m348lg7hapi6" path="res://Scripts/main_game.gd" id="1_5y7al"]
 [ext_resource type="Script" uid="uid://c4yaoshb7vhdd" path="res://Scripts/player.gd" id="1_y4wcj"]
-[ext_resource type="Texture2D" uid="uid://7y8xe633th21" path="res://icon.svg" id="2_5y7al"]
+[ext_resource type="Texture2D" uid="uid://b1o1klvcajopw" path="res://Sprites/HachiwareSpritePNG.png" id="3_5y7al"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5aid2"]
-radius = 59.20304
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5y7al"]
+radius = 75.0
+height = 180.0
 
 [node name="Node2D" type="Node2D" unique_id=571128074]
 script = ExtResource("1_5y7al")
@@ -18,15 +19,18 @@ offset_bottom = 37.0
 text = "Score: 0"
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1557273003]
-position = Vector2(296, 509)
+position = Vector2(300, 490)
 script = ExtResource("1_y4wcj")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1758655635]
-texture = ExtResource("2_5y7al")
+position = Vector2(119, 13)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("3_5y7al")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1190362317]
-shape = SubResource("CircleShape2D_5aid2")
+position = Vector2(-1, -1)
+shape = SubResource("CapsuleShape2D_5y7al")
 
 [node name="Timer" type="Timer" parent="." unique_id=1513213313]
 wait_time = 2.0
